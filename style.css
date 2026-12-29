@@ -1,0 +1,111 @@
+:root {
+  --ground: #d3e0dc;
+  --paper: #ffffff;
+  --ink: #14312a;
+  --soft: #52695f;
+  --line: #c4d2cc;
+  --bottle: #0c4537;
+  --cash: #ffdf87;
+  --gave: #b4e6bd;
+  --card: #bcd8ff;
+  --bad: #a3211b;
+  --numbers: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px calc(56px + env(safe-area-inset-bottom)); max-width: 600px;
+  font: 400 1rem/1.45 'Fira Sans', system-ui, sans-serif;
+}
+body.admin { max-width: 860px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #1b62d1; outline-offset: 2px; }
+
+/* Картка */
+.bank {
+  background: var(--bottle); color: #fff; border-radius: 18px;
+  padding: 18px 20px 20px; margin-bottom: 28px;
+}
+.bank :focus-visible { outline-color: #fff; }
+.number {
+  font: 600 clamp(1.7rem, 10vw, 3.4rem)/1.1 var(--numbers);
+  letter-spacing: -.01em; word-spacing: -.02em; white-space: nowrap; margin: 6px 0 2px;
+}
+.number.empty { font: inherit; white-space: normal; margin: 6px 0 0; }
+.holder { overflow-wrap: anywhere; }
+.btn {
+  min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px;
+  background: var(--bottle); color: #fff; font-weight: 700;
+}
+.btn:disabled { opacity: .6; cursor: default; }
+.bank .btn { background: #fff; color: var(--bottle); width: 100%; margin-top: 16px; }
+
+/* Чек */
+.receipt { background: var(--paper); margin-top: 18px; padding: 8px 18px 26px; position: relative; }
+.receipt::after {
+  content: ''; position: absolute; inset: 100% 0 auto; height: 9px;
+  background: linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 18px 9px, linear-gradient(225deg, var(--paper) 50%, transparent 50%) 0 0 / 18px 9px;
+}
+.people { list-style: none; margin: 0; padding: 0; }
+.people li { padding: 16px 0; border-bottom: 2px dashed var(--line); }
+.people li:last-child { border: 0; }
+.name { font-weight: 700; font-size: 1.1875rem; overflow-wrap: anywhere; }
+.hint { font-weight: 400; color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.pair label { min-width: 0; }
+.pair .cap { display: flex; justify-content: space-between; align-items: baseline; }
+.cap b { font: 600 1.4rem/1.2 var(--numbers); }
+select {
+  width: 100%; min-height: 48px; padding: 0 24px 0 8px; border: 2px solid var(--soft); border-radius: 8px;
+  appearance: none; text-overflow: ellipsis; cursor: pointer;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314312a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center;
+}
+select[data-status=cash], .tag[data-status=cash] { background-color: var(--cash); }
+select[data-status=gave], .tag[data-status=gave] { background-color: var(--gave); }
+select[data-status=card], .tag[data-status=card] { background-color: var(--card); }
+select:not([data-status='']) { border-color: transparent; font-weight: 600; }
+select:disabled { opacity: .55; cursor: progress; }
+.note { font-size: 1rem; margin-top: 8px; color: var(--soft); }
+.note:empty { display: none; }
+.note.bad, .bad { color: var(--bad); font-weight: 700; }
+.lead { margin-top: 6px; }
+.message { padding: 20px 0 8px; }
+.message .btn { margin-top: 14px; }
+
+/* Адмінка */
+.admin section { background: var(--paper); padding: 20px; margin-top: 20px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr > :last-child { padding-right: 0; }
+thead th { font-weight: 400; color: var(--soft); }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 6px; }
+.tag[data-status=''] { padding-left: 0; color: var(--soft); }
+.time { display: block; color: var(--soft); font-size: .9375rem; }
+form { display: grid; gap: 14px; margin-top: 14px; max-width: 420px; }
+form input { display: block; width: 100%; min-height: 48px; padding: 0 12px; margin-top: 4px; border: 2px solid var(--soft); border-radius: 8px; background: #fff; }
+.log { list-style: none; margin: 10px 0 0; padding: 0; }
+.log li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+select, .tag, .time { font-family: 'Fira Sans Condensed', 'Arial Narrow', sans-serif; }
+table .name { font-size: 1.0625rem; }
+@media (max-width: 359px) { .pair { grid-template-columns: 1fr; } }
+select, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.btn { transition: transform .12s; }
+.btn:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+/* Адмінка на телефоні: кожна людина окремим рядком, чеки поруч */
+@media (max-width: 559px) {
+  .admin section { padding: 18px; }
+  .admin table, .admin thead, .admin tbody { display: block; }
+  .admin tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .admin tbody tr:last-child { border: 0; }
+  .admin th, .admin td { padding: 0; border: 0; min-width: 0; }
+  .admin thead th:first-child { display: none; }
+  .admin tbody th { grid-column: 1 / -1; }
+}

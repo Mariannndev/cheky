@@ -1,0 +1,4 @@
+.claude/
+.ui-check/
+mock.js
+*.local.*
