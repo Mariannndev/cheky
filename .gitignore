@@ -2,3 +2,4 @@
 .ui-check/
 mock.js
 *.local.*
+supabase/.temp/
